@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,0,0,,Release,
+sequence_01,cam03,8,khong,2,0,SNS,Rework,Hieu chuan lai extrinsic cam03 tu f8-19; do lech trung vi <= 0.5 deg (<= 9 px) va IoU 2D-3D >= 0.60
+sequence_01,cam05,,khong,0,0,,Release,
+sequence_02,cam01,,khong,0,0,,Release,
+sequence_02,cam03,,khong,0,0,,Release,
+sequence_02,cam05,,khong,0,0,,Release,
+sequence_03,cam01,,khong,0,0,,Release,
+sequence_03,cam03,,khong,0,0,,Release,
+sequence_03,cam05,,co,1,0,SNS,Rework,Dong bo lai timestamp cam05 f0-13 (bu do tre ~251.7 ms); chenh moving-static <= 6.0 px tren >= 3 frame lien tiep
+sequence_04,cam01,,khong,1,0,LBL,Rework,Xoa ghost box track 90 f4-11 (0 diem LiDAR; IoU 0.04) va chay lai fusion_checks_l2 dat 0 co (cam01 sach ve cam bien)
+sequence_04,cam03,,khong,0,0,,Release,
+sequence_04,cam05,,khong,1,0,LBL,Rework,Xoa ghost box track 90 f4-11 (0 diem LiDAR; IoU 0.04) va chay lai fusion_checks_l2 dat 0 co (cam05 sach ve cam bien)
+sequence_05,cam01,12,khong,2,0,SNS,Rework,Hieu chuan lai extrinsic cam01 tu f12-19; do lech trung vi <= 0.5 deg (<= 9 px) va IoU 2D-3D >= 0.60
+sequence_05,cam03,,khong,0,0,,Release,
+sequence_05,cam05,,khong,0,0,,Release,
