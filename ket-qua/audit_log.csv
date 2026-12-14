@@ -17,3 +17,10 @@ sequence_03,12,6,cam01,P4,kiem implied_speed track 6 doi cho f12,T6 nhay 84.4 m/
 sequence_04,10,5,cam01,P4,kiem size_plausible track 5 f0-19,l=9.50 m vuot nguong Car [3.0-6.0] m du thua chieu dai (357 pts; IoU 0.643) -> xac nhan size_plausible (LBL)
 sequence_04,6,90,cam01,P4,kiem no_support va iou_2d_3d_low track 90 cam01,0 diem LiDAR khong co xe tren anh cam01 (IoU 0.037; 157.5 px) -> xac nhan ghost box (LBL/MDL)
 sequence_04,6,90,cam05,P4,kiem cheo iou_2d_3d_low track 90 cam05,0 diem LiDAR khong co xe tren anh cam05 (IoU 0.037; 148.1 px) -> xac nhan ghost box (LBL/MDL)
+sequence_05,11,9,cam01,P3,doi chung truoc diem doi calib_step cam01 f11,xe chay T9 (11.31 m/s) khop anh 0.84 px IoU 0.924 (365 pts; nen parked_med 2.7 px moving_med 2.8 px) -> truoc f12 cam01 sach
+sequence_05,16,5,cam01,P3,kiem calib_step xe do tren cam01 f16,xe do T5 (0.55 m/s) lech sang trai 14.55 px (dx=-14.29 px; IoU 0.705; 408 pts; parked_med 14.9 px) -> xac nhan calib_step cam01 (SNS)
+sequence_05,16,9,cam01,P3,kiem calib_step va iou_2d_3d_low xe chay cam01 f16,xe chay T9 (11.31 m/s) lech sang trai 11.60 px (dx=-11.60 px; IoU 0.585; 371 pts; moving_med 12.5 px) -> ca xe do lan xe chay cung lech trai xac nhan calib_step (SNS) va iou_2d_3d_low
+sequence_05,16,9,cam03,P3,doi chung cung xe chay T9 tren cam03 f16,xe chay T9 khop sat cam03 1.61 px IoU 0.935 (371 pts; parked_med 2.8 px) -> co lap loi calib chi o cam01
+sequence_05,14,3,cam05,P3,truoc diem nhay implied_speed track 3 tren cam05 sach f14,T3 la xe do o x=18.91 y=-6.07 kich thuoc 4.40x1.80x1.52 m (385 pts; 0.96 px; IoU 0.955) va cam05 sach
+sequence_05,15,3,cam05,P3,sau diem nhay implied_speed track 3 tren cam05 f15,T3 nhay 94.6 m/s sang xe chay cu cua T8 o x=13.63 y=1.77 doi kich thuoc thanh 4.31x1.80x1.53 m (382 pts; 4.41 px; IoU 0.965) -> xac nhan ID swap T3-T8 (LBL)
+sequence_05,15,8,cam05,P3,kiem doi xung implied_speed track 8 tren cam05 f15,T8 nhay 90.9 m/s ve dung xe do cu cua T3 o x=18.88 y=-6.05 doi kich thuoc thanh 4.40x1.80x1.52 m (367 pts; 1.06 px; IoU 0.975) -> xac nhan ID swap T3-T8 (LBL) va cam05 sach

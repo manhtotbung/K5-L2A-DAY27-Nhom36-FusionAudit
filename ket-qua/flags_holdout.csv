@@ -1,5 +1,5 @@
 seq,kind,cam,track_id,frame_from,frame_to,rule,value,checked,correct
-sequence_05,calib,cam01,,12,19,calib_step,0.75 deg,,
-sequence_05,label,,3,14,15,implied_speed,95 m/s,,
-sequence_05,label,,8,14,15,implied_speed,91 m/s,,
-sequence_05,fusion,cam01,9,16,19,iou_2d_3d_low,med IoU 0.58,,
+sequence_05,calib,cam01,,12,19,calib_step,0.75 deg,yes,yes
+sequence_05,label,,3,14,15,implied_speed,95 m/s,yes,yes
+sequence_05,label,,8,14,15,implied_speed,91 m/s,yes,yes
+sequence_05,fusion,cam01,9,16,19,iou_2d_3d_low,med IoU 0.58,yes,yes
