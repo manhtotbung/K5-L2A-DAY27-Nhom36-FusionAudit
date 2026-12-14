@@ -24,9 +24,9 @@
 
 ## 3. Bằng chứng
 
-- `ket-qua/thresholds.yaml`: toàn bộ 6 ngưỡng bắt buộc kèm `# lý do:` định lượng và tham số cho 2 luật Nhánh B (đã vượt `check_thresholds()` với `0` lỗi).
-- `scripts/fusion_checks_l2.py`: bổ sung 2 luật `@rule("iou_2d_3d_low")` và `@rule("physics_check")`, chạy thử đạt `11` cờ trên `sequence_01..04` (`0` cờ trên `sequence_02` sạch, `Recall` ước lượng `7/7` lỗi độc lập trên tập thực hành).
-- `ket-qua/branch_c_analysis.json`: bảng độ lệch xe đỗ/chạy 12 cặp `(sequence, camera)`, điểm đổi CUSUM (`f8` trên `sequence_01/cam03`), kết quả hồi quy tốc độ & ước lượng `Δt ≈ 251.7 ms` trên `sequence_03/cam05`, và kế hoạch `17/30` lượt kiểm chứng tối ưu cho Cụm 1 (giữ `13` lượt dự phòng cho `sequence_05`).
+- `ket-qua/thresholds.yaml`: toàn bộ 6 ngưỡng bắt buộc kèm `# lý do:` định lượng và tham số cho 2 luật Nhánh B (đã khóa tại tag `lock-d27` commit `7ddf5a1`, vượt `labkit --checkpoint thresholds` với `0` lỗi).
+- `scripts/fusion_checks_l2.py`: bổ sung 2 luật `@rule("iou_2d_3d_low")` và `@rule("physics_check")`. Kết quả xác nhận toàn đợt (`ket-qua/check_report.md` & `ket-qua/flags_holdout.csv`): đạt **Precision `15/15` (`100%`)** gồm `11/11` trên tập thực hành `sequence_01..04` (`0` cờ giả trên `sequence_02` sạch) và `4/4` trên tập hold-out `sequence_05` chạy 1 lần sau `lock-d27`; riêng luật mới `iou_2d_3d_low` đạt **`4/4`** (bắt chéo cả `sequence_05/cam01 track 9`, `med IoU 0.58`) và `physics_check` giữ **`0/0`** (0 cờ giả trên cả `sequence_02` và `sequence_05`).
+- `ket-qua/branch_c_analysis.json`: bảng độ lệch xe đỗ/chạy 12 cặp `(sequence, camera)`, điểm đổi CUSUM (`f8` trên `sequence_01/cam03`, mở rộng trên `sequence_05/cam01` tại `f13` tăng từ `f12`), kết quả hồi quy tốc độ & ước lượng `Δt ≈ 251.7 ms` trên `sequence_03/cam05`, kế hoạch lượt kiểm chứng tối ưu (toàn đội thực dùng `25/30` lượt), và **Recall ước lượng Nhánh C toàn đợt `9/9`** (`7/7` lỗi độc lập trên `sequence_01..04` + `2/2` trên `sequence_05`; ghi rõ là ước lượng vì không có nhãn chuẩn độc lập ngoài).
 
 ## 4. Exit ticket (3 câu)
 
