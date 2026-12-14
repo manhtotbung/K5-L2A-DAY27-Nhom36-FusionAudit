@@ -1,0 +1,88 @@
+{
+  "tool": "Fusion Audit Radar (ket-qua/tinh-nang/fusion_audit_radar.py)",
+  "sequences_evaluated": [
+    "sequence_01",
+    "sequence_02",
+    "sequence_03",
+    "sequence_04"
+  ],
+  "summary": {
+    "frames_to_review": "9/80 frame (giảm 88.8%)",
+    "image_views_needed": "12/240 lượt mở ảnh so với duyệt toàn bộ (giảm 95.0%, dùng 12/30 quỹ nhóm — chừa 18 lượt cho hold-out)",
+    "flags_covered": "8/8 cờ tự động được định tuyến kiểm chứng (100%)",
+    "tot_frames_before": 80,
+    "tot_frames_after": 9,
+    "tot_views_before": 240,
+    "tot_views_after": 12,
+    "budget_remaining_for_holdout": 18
+  },
+  "per_sequence": {
+    "sequence_01": {
+      "frames_before": 20,
+      "frames_after": 3,
+      "frames_list_after": [
+        7,
+        8,
+        14
+      ],
+      "views_before_full_scan": 60,
+      "views_after_routed": 4,
+      "flags_detected": 2,
+      "fault_families_covered": [
+        "calib_step",
+        "size_drift"
+      ],
+      "frame_reduction_pct": 85.0,
+      "view_reduction_pct": 93.3
+    },
+    "sequence_02": {
+      "frames_before": 20,
+      "frames_after": 1,
+      "frames_list_after": [
+        10
+      ],
+      "views_before_full_scan": 60,
+      "views_after_routed": 1,
+      "flags_detected": 0,
+      "fault_families_covered": [],
+      "frame_reduction_pct": 95.0,
+      "view_reduction_pct": 98.3
+    },
+    "sequence_03": {
+      "frames_before": 20,
+      "frames_after": 3,
+      "frames_list_after": [
+        0,
+        7,
+        12
+      ],
+      "views_before_full_scan": 60,
+      "views_after_routed": 5,
+      "flags_detected": 4,
+      "fault_families_covered": [
+        "implied_speed",
+        "moving_only",
+        "yaw_flip"
+      ],
+      "frame_reduction_pct": 85.0,
+      "view_reduction_pct": 91.7
+    },
+    "sequence_04": {
+      "frames_before": 20,
+      "frames_after": 2,
+      "frames_list_after": [
+        7,
+        9
+      ],
+      "views_before_full_scan": 60,
+      "views_after_routed": 2,
+      "flags_detected": 2,
+      "fault_families_covered": [
+        "no_support",
+        "size_plausible"
+      ],
+      "frame_reduction_pct": 90.0,
+      "view_reduction_pct": 96.7
+    }
+  }
+}
