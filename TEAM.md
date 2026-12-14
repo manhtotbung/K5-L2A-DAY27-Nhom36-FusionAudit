@@ -15,8 +15,8 @@
 | --: | ------ | ---- | ----- | ------- | ------- |
 |   1 | Lương Đức Mạnh | 2A202603155 | 369ldmanh@gmail.com | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
 |   2 | Đỗ Phương Mạnh | 2A202603148 | dophuongmanh.khlmr@gmail.com | P2 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
-|   3 | Phạm Hữu Hưng | 2A202603087 | hungtun | P3 | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
-|   4 | Nguyễn Thành Tài | 2A202603038 | NTT19 | P4 | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
+|   3 | Phạm Hữu Hưng | 2A202603087 | hwngt1412@gmail.com | P3 | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
+|   4 | Nguyễn Thành Tài | 2A202603038 | thanhtai5223@gmail.com | P4 | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
 |   5 | Nguyễn Thị Minh Trang | 2A202603107 | nguyenmtrang7203@gmail.com | P5 | Điều phối (giữ giờ, 5 slide) |
 
 Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
