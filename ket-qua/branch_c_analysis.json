@@ -1,0 +1,575 @@
+{
+  "group": "Nhom36",
+  "level": "L2A",
+  "branch": "C",
+  "author": "P1 - Luong Duc Manh (2A202603155)",
+  "cusum_params": {
+    "baseline_seq": "sequence_02",
+    "mu0_px": 2.269,
+    "sigma0_px": 0.76,
+    "k_px": 3.0,
+    "h_px": 10.0
+  },
+  "parked_vs_moving_table": [
+    {
+      "seq": "sequence_01",
+      "cam": "cam01",
+      "parked_med_px": 2.41,
+      "moving_med_px": 2.01,
+      "gap_px": -0.4,
+      "max_deg": 0.202,
+      "cusum_alarm_frame": null,
+      "reg_slope_a": -0.0049,
+      "reg_intercept_b": 2.82,
+      "reg_r2": 0.0001,
+      "fault_window": null
+    },
+    {
+      "seq": "sequence_01",
+      "cam": "cam03",
+      "parked_med_px": 15.84,
+      "moving_med_px": 13.28,
+      "gap_px": -2.57,
+      "max_deg": 1.161,
+      "cusum_alarm_frame": 8,
+      "reg_slope_a": -0.1267,
+      "reg_intercept_b": 13.213,
+      "reg_r2": 0.0053,
+      "fault_window": {
+        "frames": "8-19",
+        "parked_med_px": 18.71,
+        "moving_med_px": 20.53,
+        "gap_px": 1.82,
+        "est_calib_deg": 1.089,
+        "regression": {
+          "a": -0.1002,
+          "b": 20.695,
+          "r2": 0.0124,
+          "n": 85
+        }
+      }
+    },
+    {
+      "seq": "sequence_01",
+      "cam": "cam05",
+      "parked_med_px": 2.44,
+      "moving_med_px": 2.15,
+      "gap_px": -0.29,
+      "max_deg": 0.214,
+      "cusum_alarm_frame": null,
+      "reg_slope_a": 0.0031,
+      "reg_intercept_b": 2.71,
+      "reg_r2": 0.0001,
+      "fault_window": null
+    },
+    {
+      "seq": "sequence_02",
+      "cam": "cam01",
+      "parked_med_px": 1.7,
+      "moving_med_px": 2.31,
+      "gap_px": 0.61,
+      "max_deg": 0.181,
+      "cusum_alarm_frame": null,
+      "reg_slope_a": 0.0609,
+      "reg_intercept_b": 2.104,
+      "reg_r2": 0.0324,
+      "fault_window": null
+    },
+    {
+      "seq": "sequence_02",
+      "cam": "cam03",
+      "parked_med_px": 1.6,
+      "moving_med_px": 3.06,
+      "gap_px": 1.46,
+      "max_deg": 0.206,
+      "cusum_alarm_frame": null,
+      "reg_slope_a": 0.1109,
+      "reg_intercept_b": 2.056,
+      "reg_r2": 0.0628,
+      "fault_window": null
+    },
+    {
+      "seq": "sequence_02",
+      "cam": "cam05",
+      "parked_med_px": 2.07,
+      "moving_med_px": 2.5,
+      "gap_px": 0.43,
+      "max_deg": 0.237,
+      "cusum_alarm_frame": null,
+      "reg_slope_a": 0.0325,
+      "reg_intercept_b": 2.504,
+      "reg_r2": 0.0099,
+      "fault_window": null
+    },
+    {
+      "seq": "sequence_03",
+      "cam": "cam01",
+      "parked_med_px": 2.19,
+      "moving_med_px": 1.71,
+      "gap_px": -0.48,
+      "max_deg": 0.152,
+      "cusum_alarm_frame": null,
+      "reg_slope_a": -0.0408,
+      "reg_intercept_b": 2.806,
+      "reg_r2": 0.0085,
+      "fault_window": null
+    },
+    {
+      "seq": "sequence_03",
+      "cam": "cam03",
+      "parked_med_px": 2.05,
+      "moving_med_px": 2.23,
+      "gap_px": 0.17,
+      "max_deg": 0.153,
+      "cusum_alarm_frame": null,
+      "reg_slope_a": 0.0425,
+      "reg_intercept_b": 2.164,
+      "reg_r2": 0.0191,
+      "fault_window": null
+    },
+    {
+      "seq": "sequence_03",
+      "cam": "cam05",
+      "parked_med_px": 2.08,
+      "moving_med_px": 9.59,
+      "gap_px": 7.51,
+      "max_deg": 0.379,
+      "cusum_alarm_frame": null,
+      "reg_slope_a": 1.9808,
+      "reg_intercept_b": 1.278,
+      "reg_r2": 0.2442,
+      "fault_window": {
+        "frames": "0-13",
+        "parked_med_px": 2.01,
+        "moving_med_px": 11.11,
+        "gap_px": 9.1,
+        "regression": {
+          "a": 2.1514,
+          "b": 0.91,
+          "r2": 0.3121,
+          "n": 117
+        },
+        "est_time_lag_ms": 251.7,
+        "time_lag_r2": 0.8661
+      }
+    },
+    {
+      "seq": "sequence_04",
+      "cam": "cam01",
+      "parked_med_px": 2.58,
+      "moving_med_px": 2.09,
+      "gap_px": -0.5,
+      "max_deg": 0.235,
+      "cusum_alarm_frame": null,
+      "reg_slope_a": -0.0843,
+      "reg_intercept_b": 4.103,
+      "reg_r2": 0.0174,
+      "fault_window": null
+    },
+    {
+      "seq": "sequence_04",
+      "cam": "cam03",
+      "parked_med_px": 1.79,
+      "moving_med_px": 2.92,
+      "gap_px": 1.12,
+      "max_deg": 0.182,
+      "cusum_alarm_frame": null,
+      "reg_slope_a": 0.0894,
+      "reg_intercept_b": 2.341,
+      "reg_r2": 0.0369,
+      "fault_window": null
+    },
+    {
+      "seq": "sequence_04",
+      "cam": "cam05",
+      "parked_med_px": 3.08,
+      "moving_med_px": 2.31,
+      "gap_px": -0.78,
+      "max_deg": 0.254,
+      "cusum_alarm_frame": null,
+      "reg_slope_a": -0.1151,
+      "reg_intercept_b": 4.025,
+      "reg_r2": 0.0713,
+      "fault_window": null
+    }
+  ],
+  "cusum_summary": {
+    "sequence_01": {
+      "cam01": {
+        "first_alarm_frame": null,
+        "max_cusum": 0.0,
+        "max_frame_med_px": 3.53,
+        "max_frame_med_deg": 0.202
+      },
+      "cam03": {
+        "first_alarm_frame": 8,
+        "max_cusum": 167.14,
+        "max_frame_med_px": 20.27,
+        "max_frame_med_deg": 1.161
+      },
+      "cam05": {
+        "first_alarm_frame": null,
+        "max_cusum": 0.0,
+        "max_frame_med_px": 3.73,
+        "max_frame_med_deg": 0.214
+      }
+    },
+    "sequence_02": {
+      "cam01": {
+        "first_alarm_frame": null,
+        "max_cusum": 0.0,
+        "max_frame_med_px": 3.16,
+        "max_frame_med_deg": 0.181
+      },
+      "cam03": {
+        "first_alarm_frame": null,
+        "max_cusum": 0.0,
+        "max_frame_med_px": 3.6,
+        "max_frame_med_deg": 0.206
+      },
+      "cam05": {
+        "first_alarm_frame": null,
+        "max_cusum": 0.0,
+        "max_frame_med_px": 4.13,
+        "max_frame_med_deg": 0.237
+      }
+    },
+    "sequence_03": {
+      "cam01": {
+        "first_alarm_frame": null,
+        "max_cusum": 0.0,
+        "max_frame_med_px": 2.66,
+        "max_frame_med_deg": 0.152
+      },
+      "cam03": {
+        "first_alarm_frame": null,
+        "max_cusum": 0.0,
+        "max_frame_med_px": 2.68,
+        "max_frame_med_deg": 0.153
+      },
+      "cam05": {
+        "first_alarm_frame": null,
+        "max_cusum": 1.34,
+        "max_frame_med_px": 6.61,
+        "max_frame_med_deg": 0.379
+      }
+    },
+    "sequence_04": {
+      "cam01": {
+        "first_alarm_frame": null,
+        "max_cusum": 0.0,
+        "max_frame_med_px": 4.11,
+        "max_frame_med_deg": 0.235
+      },
+      "cam03": {
+        "first_alarm_frame": null,
+        "max_cusum": 0.0,
+        "max_frame_med_px": 3.17,
+        "max_frame_med_deg": 0.182
+      },
+      "cam05": {
+        "first_alarm_frame": null,
+        "max_cusum": 0.0,
+        "max_frame_med_px": 4.43,
+        "max_frame_med_deg": 0.254
+      }
+    }
+  },
+  "regression_summary": {
+    "sequence_01": {
+      "cam01": {
+        "full": {
+          "a": -0.0049,
+          "b": 2.82,
+          "r2": 0.0001,
+          "n": 189
+        },
+        "fault_window": null
+      },
+      "cam03": {
+        "full": {
+          "a": -0.1267,
+          "b": 13.213,
+          "r2": 0.0053,
+          "n": 149
+        },
+        "fault_window": {
+          "frames": "8-19",
+          "parked_med_px": 18.71,
+          "moving_med_px": 20.53,
+          "gap_px": 1.82,
+          "est_calib_deg": 1.089,
+          "regression": {
+            "a": -0.1002,
+            "b": 20.695,
+            "r2": 0.0124,
+            "n": 85
+          }
+        }
+      },
+      "cam05": {
+        "full": {
+          "a": 0.0031,
+          "b": 2.71,
+          "r2": 0.0001,
+          "n": 160
+        },
+        "fault_window": null
+      }
+    },
+    "sequence_02": {
+      "cam01": {
+        "full": {
+          "a": 0.0609,
+          "b": 2.104,
+          "r2": 0.0324,
+          "n": 170
+        },
+        "fault_window": null
+      },
+      "cam03": {
+        "full": {
+          "a": 0.1109,
+          "b": 2.056,
+          "r2": 0.0628,
+          "n": 131
+        },
+        "fault_window": null
+      },
+      "cam05": {
+        "full": {
+          "a": 0.0325,
+          "b": 2.504,
+          "r2": 0.0099,
+          "n": 140
+        },
+        "fault_window": null
+      }
+    },
+    "sequence_03": {
+      "cam01": {
+        "full": {
+          "a": -0.0408,
+          "b": 2.806,
+          "r2": 0.0085,
+          "n": 189
+        },
+        "fault_window": null
+      },
+      "cam03": {
+        "full": {
+          "a": 0.0425,
+          "b": 2.164,
+          "r2": 0.0191,
+          "n": 149
+        },
+        "fault_window": null
+      },
+      "cam05": {
+        "full": {
+          "a": 1.9808,
+          "b": 1.278,
+          "r2": 0.2442,
+          "n": 161
+        },
+        "fault_window": {
+          "frames": "0-13",
+          "parked_med_px": 2.01,
+          "moving_med_px": 11.11,
+          "gap_px": 9.1,
+          "regression": {
+            "a": 2.1514,
+            "b": 0.91,
+            "r2": 0.3121,
+            "n": 117
+          },
+          "est_time_lag_ms": 251.7,
+          "time_lag_r2": 0.8661
+        }
+      }
+    },
+    "sequence_04": {
+      "cam01": {
+        "full": {
+          "a": -0.0843,
+          "b": 4.103,
+          "r2": 0.0174,
+          "n": 196
+        },
+        "fault_window": null
+      },
+      "cam03": {
+        "full": {
+          "a": 0.0894,
+          "b": 2.341,
+          "r2": 0.0369,
+          "n": 136
+        },
+        "fault_window": null
+      },
+      "cam05": {
+        "full": {
+          "a": -0.1151,
+          "b": 4.025,
+          "r2": 0.0713,
+          "n": 143
+        },
+        "fault_window": null
+      }
+    }
+  },
+  "practice_flag_counts": {
+    "sequence_01": 3,
+    "sequence_02": 0,
+    "sequence_03": 4,
+    "sequence_04": 4
+  },
+  "recall_estimate_practice": {
+    "detected_faults": 7,
+    "confirmed_faults_denominator": 7,
+    "ratio": "7/7",
+    "note": "Ước lượng trên sequence_01..04 (7 lỗi độc lập: seq01 cam03 calib + t3 size_drift; seq03 cam05 sync + t2 yaw_flip + t4/t6 ID swap; seq04 t5 size_plausible + t90 ghost). Sẽ cập nhật lại sau khi Cụm 1 xác nhận cờ và chạy hold-out sequence_05."
+  },
+  "recommended_audit_plan": {
+    "total_planned_practice_turns": 17,
+    "reserved_for_seq05_holdout": 13,
+    "turns": [
+      {
+        "reviewer": "P3",
+        "seq": "sequence_01",
+        "frame": 10,
+        "track_id": 1,
+        "cam": "cam03",
+        "goal": "Xe đỗ trên cam03 f10 (calib_step ~19 px)"
+      },
+      {
+        "reviewer": "P3",
+        "seq": "sequence_01",
+        "frame": 10,
+        "track_id": 7,
+        "cam": "cam03",
+        "goal": "Xe chạy trên cam03 f10 (cặp đỗ+chạy tách calib vs sync + iou_2d_3d_low)"
+      },
+      {
+        "reviewer": "P3",
+        "seq": "sequence_01",
+        "frame": 7,
+        "track_id": 7,
+        "cam": "cam03",
+        "goal": "Trước điểm đổi f7 (đối chứng nhảy bậc tại f8 theo CUSUM)"
+      },
+      {
+        "reviewer": "P3",
+        "seq": "sequence_01",
+        "frame": 10,
+        "track_id": 7,
+        "cam": "cam01",
+        "goal": "Đối chứng cam01 sạch cùng frame f10 -> cô lập lỗi chỉ ở cam03"
+      },
+      {
+        "reviewer": "P3",
+        "seq": "sequence_01",
+        "frame": 14,
+        "track_id": 3,
+        "cam": "cam01",
+        "goal": "Xác nhận size_drift track 3 (+25% chiều dài l, f10-19)"
+      },
+      {
+        "reviewer": "P3",
+        "seq": "sequence_02",
+        "frame": 10,
+        "track_id": 1,
+        "cam": "cam01",
+        "goal": "Kiểm chứng mẫu xe đỗ trên sequence_02 sạch (0 cờ)"
+      },
+      {
+        "reviewer": "P3",
+        "seq": "sequence_02",
+        "frame": 10,
+        "track_id": 7,
+        "cam": "cam05",
+        "goal": "Kiểm chứng mẫu xe chạy trên sequence_02 sạch (0 cờ)"
+      },
+      {
+        "reviewer": "P4",
+        "seq": "sequence_03",
+        "frame": 3,
+        "track_id": 1,
+        "cam": "cam05",
+        "goal": "Xe đỗ trên cam05 f3 khớp ảnh (~2 px) — cặp tách sync"
+      },
+      {
+        "reviewer": "P4",
+        "seq": "sequence_03",
+        "frame": 3,
+        "track_id": 10,
+        "cam": "cam05",
+        "goal": "Xe chạy trên cam05 f3 lệch mạnh (moving_only — chứng minh lỗi đồng bộ)"
+      },
+      {
+        "reviewer": "P4",
+        "seq": "sequence_03",
+        "frame": 3,
+        "track_id": 10,
+        "cam": "cam01",
+        "goal": "Cùng xe chạy f3 trên cam01 sạch -> cô lập lỗi đồng bộ chỉ ở cam05"
+      },
+      {
+        "reviewer": "P4",
+        "seq": "sequence_03",
+        "frame": 7,
+        "track_id": 2,
+        "cam": "cam01",
+        "goal": "Xác nhận yaw_flip 180 deg trên track 2 (f6-9)"
+      },
+      {
+        "reviewer": "P4",
+        "seq": "sequence_03",
+        "frame": 11,
+        "track_id": 4,
+        "cam": "cam01",
+        "goal": "Trước điểm nhảy ID swap track 4 (f11)"
+      },
+      {
+        "reviewer": "P4",
+        "seq": "sequence_03",
+        "frame": 12,
+        "track_id": 4,
+        "cam": "cam01",
+        "goal": "Sau điểm nhảy ID swap track 4 <-> 6 (f12, 84 m/s)"
+      },
+      {
+        "reviewer": "P4",
+        "seq": "sequence_03",
+        "frame": 12,
+        "track_id": 6,
+        "cam": "cam01",
+        "goal": "Xác nhận track 6 đổi chỗ với track 4 (f12, 84 m/s)"
+      },
+      {
+        "reviewer": "P4",
+        "seq": "sequence_04",
+        "frame": 10,
+        "track_id": 5,
+        "cam": "cam01",
+        "goal": "Xác nhận size_plausible track 5 (l=9.50 m quá dài)"
+      },
+      {
+        "reviewer": "P4",
+        "seq": "sequence_04",
+        "frame": 6,
+        "track_id": 90,
+        "cam": "cam01",
+        "goal": "Xác nhận no_support + iou_2d_3d_low ghost box track 90 (0 điểm LiDAR, cam01)"
+      },
+      {
+        "reviewer": "P4",
+        "seq": "sequence_04",
+        "frame": 6,
+        "track_id": 90,
+        "cam": "cam05",
+        "goal": "Xác nhận chéo ghost box track 90 không có xe trên cam05 (IoU 0.04)"
+      }
+    ]
+  }
+}
