@@ -76,4 +76,4 @@ python ket-qua/tinh-nang/fusion_audit_radar.py --data data --out ket-qua/tinh-na
 
 **Dùng AI?** Có: script do AI hỗ trợ viết; nhóm kiểm chứng bằng cách chạy lại lệnh trên, đối chiếu `router_candidates.csv` với `flags_0N.csv` và mở ảnh CVAT cho các ứng viên top.
 
-**Tốn lượt mở ảnh?** Có: 12/30 lượt (đã trừ vào quỹ `audit_log.csv` khi nhóm xác nhận cờ), chừa 18 lượt cho `sequence_05`.
+**Tốn lượt mở ảnh?** Không: bản thân việc chạy script `fusion_audit_radar.py` chỉ tính toán trên số liệu nên tốn `0` lượt. Số `12` lượt là mức tối thiểu radar định tuyến cho `sequence_01..04`; trên thực tế nhóm mở `18` lượt cho `sequence_01..04` (thêm các lượt đối chứng camera sạch & kiểm mẫu `sequence_02`) cộng `7` lượt cho `sequence_05` = tổng `25/30` lượt đã ghi đủ trong `ket-qua/audit_log.csv`.
