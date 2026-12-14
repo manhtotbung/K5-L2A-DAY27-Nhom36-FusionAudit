@@ -23,9 +23,9 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: chờ P3 gửi kết quả đối chiếu frame 0 sequence 01
-- Xe chạy track: chờ P3 gửi kết quả đối chiếu frame 0 sequence 01
-- Nhân chứng đang bất đồng (nếu có): chờ P3 gửi kết quả đối chiếu frame 0 sequence 01
+- Xe đỗ track: track 5 (`0,46 m/s`, `379` điểm LiDAR trong box) — khớp cả 3 camera: `cam01` lệch `0,62 px`, `cam03` lệch `2,58 px`, `cam05` lệch `0,72 px`.
+- Xe chạy track: track 7 (`13,05 m/s`, `380` điểm LiDAR trong box) — khớp cả 3 camera: `cam01` lệch `0,78 px`, `cam03` lệch `2,95 px`, `cam05` lệch `2,27 px`.
+- Nhân chứng đang bất đồng (nếu có): không có tại frame 0 — `sequence_01` toàn bộ 10 track có `364–383` điểm LiDAR và độ lệch chiếu `0,34–3,43 px` trên cả 3 camera `cam01/cam03/cam05`; bước nhảy calibration `cam03` chỉ bắt đầu từ frame 8.
 
 ## Cá nhân
 
