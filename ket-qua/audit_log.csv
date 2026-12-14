@@ -1,0 +1,19 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,7,7,cam03,P3,doi chung truoc diem doi calib_step cam03 f7,xe chay T7 (13.05 m/s) khop anh 3.03 px IoU 0.898 (365 pts; nen parked_med 1.5 px) -> truoc f8 cam03 binh thuong
+sequence_01,10,2,cam03,P3,kiem calib_step xe do tren cam03 f10,xe do T2 (0.57 m/s) lech sang trai 17.74 px (dx=-17.73 px; IoU 0.845; 370 pts; parked_med 19.1 px) -> xac nhan calib_step (SNS)
+sequence_01,10,7,cam03,P3,kiem calib_step va iou_2d_3d_low xe chay cam03 f10,xe chay T7 (13.05 m/s) lech sang trai 20.53 px (dx=-20.47 px; IoU 0.557; 378 pts; moving_med 20.7 px) -> ca xe do lan xe chay cung lech xac nhan calib_step (SNS) va iou_2d_3d_low
+sequence_01,10,7,cam01,P3,doi chung cung xe chay T7 tren cam01 f10,xe chay T7 khop sat cam01 1.30 px IoU 0.914 (378 pts; parked_med 1.7 px) -> co lap loi calib chi o cam03
+sequence_01,7,3,cam01,P3,doi chung truoc size_drift track 3 f7,xe do T3 kich thuoc 4.35x1.92x1.54 m om khit than xe (2.11 px; IoU 0.959; 363 pts)
+sequence_01,14,3,cam01,P3,kiem size_drift track 3 f10-19,xe do T3 phinh chieu dai l=5.44 m (+25.1% so voi 4.35 m; w=1.92 h=1.54 giu nguyen; IoU giam con 0.849; 383 pts) -> xac nhan size_drift (LBL)
+sequence_02,10,5,cam01,P3,kiem mau xe do tren sequence_02 sach (0 co),xe do T5 (0.52 m/s) khop anh 2.56 px IoU 0.951 (374 pts; parked_med 1.7 px) -> xac nhan chuoi sach 0 loi
+sequence_02,10,7,cam05,P3,kiem mau xe chay tren sequence_02 sach (0 co),xe chay T7 (13.06 m/s) khop anh 1.97 px IoU 0.956 (541 pts; moving_med 2.2 px) -> xac nhan 0 co gia tren sequence_02
+sequence_03,3,1,cam05,P4,kiem moving_only xe do tren cam05 f3,xe do 0.54 m/s khop anh 3.05 px IoU 0.971 (376 pts) -> loai tru calib
+sequence_03,3,10,cam05,P4,kiem moving_only xe chay tren cam05 f3,xe chay 12.88 m/s lech 92.26 px IoU 0.347 -> xac nhan loi dong bo cam05 (SNS/PRC)
+sequence_03,3,10,cam01,P4,doi chung cung xe chay T10 tren cam01 f3,xe chay 12.88 m/s khop cam01 6.25 px IoU 0.916 -> co lap loi dong bo chi o cam05
+sequence_03,7,2,cam01,P4,kiem yaw_flip track 2 f6-9,yaw lat 180 deg (-180->0 deg f6-9 roi ve -180 f10) 388 pts -> xac nhan yaw_flip (LBL)
+sequence_03,11,4,cam01,P4,truoc diem nhay implied_speed track 4 f11,T4 o x=23.03 y=5.38 kich thuoc 4.42x1.93x1.46 m (348 pts; 3.33 px)
+sequence_03,12,4,cam01,P4,sau diem nhay implied_speed track 4 f12,T4 nhay 84.5 m/s sang vi tri T6 x=31.48 y=5.32 va kich thuoc 4.48x1.85x1.49 m -> xac nhan ID swap (LBL)
+sequence_03,12,6,cam01,P4,kiem implied_speed track 6 doi cho f12,T6 nhay 84.4 m/s ve vi tri cu T4 x=23.09 y=5.30 va kich thuoc 4.42x1.93x1.46 m -> xac nhan ID swap T4-T6 (LBL)
+sequence_04,10,5,cam01,P4,kiem size_plausible track 5 f0-19,l=9.50 m vuot nguong Car [3.0-6.0] m du thua chieu dai (357 pts; IoU 0.643) -> xac nhan size_plausible (LBL)
+sequence_04,6,90,cam01,P4,kiem no_support va iou_2d_3d_low track 90 cam01,0 diem LiDAR khong co xe tren anh cam01 (IoU 0.037; 157.5 px) -> xac nhan ghost box (LBL/MDL)
+sequence_04,6,90,cam05,P4,kiem cheo iou_2d_3d_low track 90 cam05,0 diem LiDAR khong co xe tren anh cam05 (IoU 0.037; 148.1 px) -> xac nhan ghost box (LBL/MDL)
