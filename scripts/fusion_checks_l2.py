@@ -24,6 +24,8 @@ DEFAULTS = {
     "size_cv": 0.05, "yaw_jump_deg": 120, "v_max_car_ms": 50, "no_support_frames": 3,
     "min_points": 10, "match_gate_px": 120,
     "car_size_range": {"l": [3.0, 6.0], "w": [1.4, 2.3], "h": [1.2, 2.2]},
+    "iou_min": 0.60, "iou_min_frames": 3,
+    "ground_z_m": -1.8, "ground_z_tol_m": 0.35, "heading_vel_deg": 60.0,
     "rules_on": ["calib_step", "moving_only", "size_plausible", "size_drift", "implied_speed", "no_support"],
 }
 RULES = {}
@@ -201,6 +203,84 @@ def no_support(ctx):
                 bad.append(row["frame"])
         for start, end in runs(bad, th["no_support_frames"]):
             out.append(flag(ctx, "support", "no_support", f"< {th['min_points']} pts", "", tid, start, end))
+    return out
+
+
+def _bbox_iou(a, b):
+    iw = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+    ih = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    inter = iw * ih
+    if inter <= 0.0:
+        return 0.0
+    union = max(0.0, a[2] - a[0]) * max(0.0, a[3] - a[1]) + max(0.0, b[2] - b[0]) * max(0.0, b[3] - b[1]) - inter
+    return inter / union if union > 0.0 else 0.0
+
+
+@rule("iou_2d_3d_low")
+def iou_2d_3d_low(ctx):
+    """Branch B: low 2D-3D IoU for cuboids projecting fully inside image bounds over N consecutive frames."""
+    th, out = ctx["th"], []
+    width, height = ctx["calib"]["image_size"]
+    iou_min = th["iou_min"]
+    min_frames = th["iou_min_frames"]
+    for cam, mounts in ctx["calib"]["cam_to_velo_by_frame"].items():
+        intrinsic = ctx["calib"]["intrinsic"][cam]
+        per_tid = {}
+        for frame in ctx["labels"]:
+            idx = frame["frame"]
+            dets = ctx["dets"][idx].get(cam) or []
+            if not dets:
+                continue
+            extrinsic = velo_to_cam(mounts[idx])
+            for obj in frame["objects"]:
+                pbox = project_box(obj, intrinsic, extrinsic, [width, height])
+                if pbox is None or pbox[0] < 0 or pbox[1] < 0 or pbox[2] > width or pbox[3] > height:
+                    continue
+                best_iou = max(_bbox_iou(pbox, d) for d in dets)
+                per_tid.setdefault(obj["track_id"], {})[idx] = best_iou
+        for tid, frame_ious in sorted(per_tid.items()):
+            bad = [f for f, v in frame_ious.items() if v < iou_min]
+            for start, end in runs(bad, min_frames):
+                med_iou = float(np.median([frame_ious[f] for f in range(start, end + 1) if f in frame_ious]))
+                out.append(flag(ctx, "fusion", "iou_2d_3d_low", f"med IoU {med_iou:.2f}", cam, tid, start, end))
+    return out
+
+
+@rule("physics_check")
+def physics_check(ctx):
+    """Branch B: 3D cuboid physical sanity (ground-plane contact and moving heading-velocity alignment)."""
+    th, out = ctx["th"], []
+    ground_z = th["ground_z_m"]
+    z_tol = th["ground_z_tol_m"]
+    hv_deg = th["heading_vel_deg"]
+    min_frames = th["calib_min_frames"]
+    for tid, rows in sorted(ctx["tracks"].items()):
+        bad_z = [r["frame"] for r in rows if abs((r["z"] - r["h"] / 2) - ground_z) > z_tol]
+        for start, end in runs(bad_z, min_frames):
+            seg = [r for r in rows if start <= r["frame"] <= end]
+            worst = max(seg, key=lambda r: abs((r["z"] - r["h"] / 2) - ground_z))
+            z_bot = worst["z"] - worst["h"] / 2
+            out.append(flag(ctx, "label", "physics_check",
+                            f"z_bot={z_bot:.2f}m ({z_bot - ground_z:+.2f}m)", "", tid, start, end))
+        if ctx["speeds"][tid] > th["moving_speed_ms"]:
+            bad_hv = []
+            hv_map = {}
+            for prev, cur in zip(rows, rows[1:]):
+                if cur["frame"] != prev["frame"] + 1:
+                    continue
+                dt = max(cur["t"] - prev["t"], 1e-6)
+                dx, dy = cur["x"] - prev["x"], cur["y"] - prev["y"]
+                step_v = math.hypot(dx, dy) / dt
+                if step_v > max(3.0, th["moving_speed_ms"]):
+                    vel_ang = math.atan2(dy, dx)
+                    err_deg = math.degrees(abs((prev["yaw"] - vel_ang + math.pi) % (2 * math.pi) - math.pi))
+                    if err_deg > hv_deg:
+                        bad_hv.append(prev["frame"])
+                        hv_map[prev["frame"]] = err_deg
+            for start, end in runs(bad_hv, min_frames):
+                med_err = float(np.median([hv_map[f] for f in range(start, end + 1) if f in hv_map]))
+                out.append(flag(ctx, "label", "physics_check",
+                                f"yaw-vel {med_err:.0f} deg", "", tid, start, end))
     return out
 
 

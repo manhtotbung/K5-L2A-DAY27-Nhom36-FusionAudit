@@ -1,0 +1,19 @@
+# Day 27 · ngưỡng của nhóm Nhom36 (Level L2A, Nhánh C).
+# Mỗi ngưỡng bắt buộc kèm '# lý do:' trích trực tiếp từ phân bố track_health_01..04.csv và data/sequence_01..04.
+calib_deg: 0.5          # tiêu chí lô, không đổi (sạch <= 0.254 deg; seq01/cam03 lỗi 1.03–1.16 deg)
+calib_min_frames: 3     # lý do: nhiễu đơn lẻ trên chuỗi sạch tối đa 1 frame (seq02/cam03,cam05 f1; seq04/cam01 f16), còn lỗi thật kéo dài 10–12 frame liên tiếp
+moving_px: 6.0          # lý do: độ chênh moving-static trên 11 cam không lỗi sync <= 4.48 px (seq01/cam03 calib <= 3.85 px), còn seq03/cam05 sync lỗi đạt 6.3–13.8 px (trung vị 9.7 px)
+moving_speed_ms: 2.0    # lý do: phân bố vận tốc tách rạch ròi giữa 25 track xe đỗ (0.00–0.75 m/s) và 16 track xe chạy (6.77–13.36 m/s)
+size_cv: 0.05           # lý do: 38/41 track có size_cv = 0.0000, 2 track swap ID (seq03 t4/t6) chỉ 0.0208–0.0210, còn 1 track lỗi drift thật (seq01 t3) vọt lên 0.1111 (2*0.05 = 10% nằm đúng khoảng trống)
+yaw_jump_deg: 90        # lý do: 40/41 track có max_yaw_jump_deg = 0.0 deg, chỉ seq03 t2 lật 180.0 deg; 90 deg bắt mọi lỗi lật hướng nghiêm trọng mà vẫn xa góc rẽ tự nhiên (< 25 deg/0.1s)
+v_max_car_ms: 45        # lý do: vận tốc từng bước của mọi xe bình thường <= 14.07 m/s, còn 2 track swap ID (seq03 t4/t6 f11–12) nhảy vọt 84.4–84.5 m/s; 45 m/s nằm gọn trong khoảng trống [14.1, 84.4]
+no_support_frames: 3    # lý do: 40/41 track thật có tối thiểu 336 điểm LiDAR/frame, chỉ ghost box seq04 t90 có 0 điểm suốt 8 frame liên tiếp (f4–11); >= 3 frame tránh nhiễu che khuất 1–2 frame
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+iou_min: 0.60           # lý do: mọi box sạch nằm trọn trong ảnh trên seq01..04 có IoU 2D-3D >= 0.816 (seq02 min 0.816), còn lỗi chiếu nặng/ghost rơi xuống 0.03–0.43
+iou_min_frames: 3       # lý do: yêu cầu >= 3 frame liên tiếp dưới iou_min để tránh nhiễu detector 2D đơn lẻ
+ground_z_m: -1.8        # lý do: mặt đường chuẩn z = -1.8 m; đáy toàn bộ 41 track trên seq01..04 nằm trong [-1.90, -1.71] m
+ground_z_tol_m: 0.35    # lý do: lệch tối đa trên 41 track sạch là 0.10 m; dung sai 0.35 m (3.5x) bắt cuboid nổi/chìm bất thường với 0 cờ giả
+heading_vel_deg: 60     # lý do: mọi xe chạy sạch (16/16 track) lệch yaw so với vector vận tốc <= 9.4 deg; 60 deg bắt xe chạy ngược/ngang suốt track
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, iou_2d_3d_low, physics_check]
